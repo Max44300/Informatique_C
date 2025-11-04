@@ -32,11 +32,13 @@ int main()
   scanf("%d\n",&n);
   binaire(n);
 
+
   int c;
-  printf("Un nombre pour une approximation de pi")
+  printf("Un nombre pour une approximation de pi\n");
   scanf("%d",&c);
-  float pi=approx_pi(c);
-  printf("%f", pi);
+  float pi;
+  pi=approx_pi(c);
+  printf("%f\n", pi);
 
   return EXIT_SUCCESS;
 }
@@ -70,10 +72,15 @@ int binaire(int n)
 
 float approx_pi(int n)
 {
-  float S=4;
-  for (size_t i=1; i<n+1; i++){
-    S=S+((-1)^i)*(4/(2*i+1));
-
+  float s=0;
+  for (size_t i=0; i<n+1; i++){
+    if (i%2==0){
+      s+=4/(2*i+1);
+    }
+    else{
+      s=s-4/(2*i+1);
+    }
+    printf("%f\n %f\n %f\n",s,i,4/(2*i+1));
   }
-  return ("%f", S);
+  return ("%f", s);
 }

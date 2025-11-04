@@ -19,16 +19,18 @@ int somme_tableau(int tab[], size_t taille)
     for (size_t i=0; i<taille; i++){
         S+=tab[i];
     }
-    return ("%d", S);
+    return S;
 }
 
 int max_tableau(int tab[], size_t taille)
 {
-    int max =0;
+    int max =tab[0];
+    int *max_idx= tab;
     for (size_t i=0; i<taille; i++){
         if (tab[i]>max){
             max=tab[i];
+            *max_idx=i;
         }
     }
-    return ("%d", max);
+    return max;
 }
